@@ -91,6 +91,35 @@ public class TelaProdutos extends JPanel {
 
             add(painelBotoes, BorderLayout.SOUTH);
         }
+
+    private Produto lerEValidarCampos(){
+        String codTexto = txtCodigo.getText().trim();
+        String nome = txtNome.getText().trim();
+        String precoTexto = txtPreco.getText().trim().replace(",", ",");
+        if (codTexto.isEmpty() || nome.isEmpty() || precoTexto.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Por favor, preencha todos os campos.");
+            return null;
+        }
+
+        try {
+            int codigo = Integer.parseInt(codTexto);
+            double preco = Double.parseDouble(precoTexto);
+
+            if(codigo <= 0 || preco <= 0){
+                JOptionPane.showMessageDialog(this, "O código e o preço devem ser maiores que zero.");
+                return null;
+            }
+
+            String categoria = (String) cbCategoria.getSelectedItem();
+            boolean disponivel = chkDisponivel.isSelected();
+            return new Produto(codigo, nome, categoria, preco, disponivel);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Código ou preço inválido.");
+            return null;
+        }
+
+    }
+
 }
 
 

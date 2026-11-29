@@ -162,6 +162,41 @@ public class TelaProdutos extends JPanel {
         }
     }
 
+    private void atualizarTabela(){
+        modeloTabela.setRowCount(0);
+        ArrayList<Produto> lista = gerenciador.listar();
+        for (int i = 0; i<lista.size(); i++){
+            Produto p = lista.get(i);
+            Object[] linha = {
+                p.getCodigo(),
+                p.getNome(),
+                p.getCategoria(),
+                String.format("%.2f", p.getPreco()),
+                p.isDisponivel() ? "Sim" : "Não"
+            };
+            modeloTabela.addRow(linha);
+        }
+    }
+
+    private void preencherCamposDaLinha(){
+        int linha = tabela.getSelectedRow();
+        if(linha == -1) return;
+        txtCodigo.setText(modeloTabela.getValueAt(linha, 0).toString());
+        txtNome.setText(modeloTabela.getValueAt(linha, 1).toString());
+        cbCategoria.setText(modeloTabela.getValueAt(linha, 2).toString());
+        txtPreco.setText(modeloTabela.getValueAt(linha, 3).toString());
+        chkDisponivel.setSelected(modeloTabela.getValueAt(linha, 4).toString().equals("Sim"));
+    }
+
+    private void limparCampos(){
+        txtCodigo.setText("");
+        txtNome.setText("");;
+        cbCategoria.setSelectedIndex(0);
+        txtPreco.setText("");
+        chkDisponivel.setSelected(true);
+        tabela.clearSelection();
+    }
+
 
 }
 

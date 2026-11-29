@@ -117,8 +117,51 @@ public class TelaProdutos extends JPanel {
             JOptionPane.showMessageDialog(this, "Código ou preço inválido.");
             return null;
         }
-
     }
+
+    private void adicionarProdutoq(){
+        Produto p = lerEValidarCampos();
+        if(p==null) return; 
+
+        if (gerenciador.adicionar(p)){
+            atualizarTabela();
+            limparCampos();
+            JOptionPane.showMessageDialog(this, "Produto adicionado com sucesso!");
+        } else {
+            JOptionPane.showMessageDialog(this, "Já existe um produto cadastrado com esse código.");
+        }
+    }
+
+    private void atualizarProduto(){
+        Produto p = lerEValidarCampos();
+        if(p== null) return; 
+
+        if(gerenciador.atualizar(p)){
+            atualizarTabela();
+            limparCampos();
+            JOptionPane.showMessageDialog(this, "Produto atualizado com sucesso!");
+        } else {
+            JOptionPane.showMessageDialog(this, "Produto com o código digitado não encontrado.");
+        }
+    }
+
+    private void removerProduto(){
+       int linha = tabela.getSelectedRow();
+       if(linha == -1){
+        JOptionPane.showMessageDialog(this, "Selecione um produto para remover.");
+        return;
+       }
+
+        int codigo = (int) modeloTabela.getValueAt(linha, 0);
+        int confirma = JOptionPane.showConfirmDialog(this, "Deseja mesmo remover o produto de código " + codigo + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+
+        if (confirma == JOptionPane.YES_NO_OPTION) {
+            gerenciador.remover(codigo);
+            atualizarTabela();
+            limparCampos();
+        }
+    }
+
 
 }
 

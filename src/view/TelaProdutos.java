@@ -80,7 +80,7 @@ public class TelaProdutos extends JPanel {
             JButton btnLimpar = new JButton("Limpar");
 
             btnAdicionar.addActionListener(e -> adicionarProduto());
-            btnAtualizar.addActionListener(e -> atualzarProduto());
+            btnAtualizar.addActionListener(e -> atualizarProduto());
             btnRemover.addActionListener(e -> removerProduto());
             btnLimpar.addActionListener(e -> limparCampos());
 
@@ -95,7 +95,7 @@ public class TelaProdutos extends JPanel {
     private Produto lerEValidarCampos(){
         String codTexto = txtCodigo.getText().trim();
         String nome = txtNome.getText().trim();
-        String precoTexto = txtPreco.getText().trim().replace(",", ",");
+        String precoTexto = txtPreco.getText().trim().replace(",", ".");
         if (codTexto.isEmpty() || nome.isEmpty() || precoTexto.isEmpty()){
             JOptionPane.showMessageDialog(this, "Por favor, preencha todos os campos.");
             return null;
@@ -119,7 +119,7 @@ public class TelaProdutos extends JPanel {
         }
     }
 
-    private void adicionarProdutoq(){
+    private void adicionarProduto(){
         Produto p = lerEValidarCampos();
         if(p==null) return; 
 
@@ -155,7 +155,7 @@ public class TelaProdutos extends JPanel {
         int codigo = (int) modeloTabela.getValueAt(linha, 0);
         int confirma = JOptionPane.showConfirmDialog(this, "Deseja mesmo remover o produto de código " + codigo + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
 
-        if (confirma == JOptionPane.YES_NO_OPTION) {
+        if (confirma == JOptionPane.YES_OPTION) {
             gerenciador.remover(codigo);
             atualizarTabela();
             limparCampos();
@@ -183,14 +183,14 @@ public class TelaProdutos extends JPanel {
         if(linha == -1) return;
         txtCodigo.setText(modeloTabela.getValueAt(linha, 0).toString());
         txtNome.setText(modeloTabela.getValueAt(linha, 1).toString());
-        cbCategoria.setText(modeloTabela.getValueAt(linha, 2).toString());
+        cbCategoria.setSelectedItem(modeloTabela.getValueAt(linha, 2).toString());
         txtPreco.setText(modeloTabela.getValueAt(linha, 3).toString());
         chkDisponivel.setSelected(modeloTabela.getValueAt(linha, 4).toString().equals("Sim"));
     }
 
     private void limparCampos(){
         txtCodigo.setText("");
-        txtNome.setText("");;
+        txtNome.setText("");
         cbCategoria.setSelectedIndex(0);
         txtPreco.setText("");
         chkDisponivel.setSelected(true);

@@ -62,9 +62,7 @@ public class ArquivoDeDados {
                     double preco = Double.parseDouble(partes[3].trim());
                     boolean disponivel = Boolean.parseBoolean(partes[4].trim());
 
-                    Produto p = new Produto(codigo, nome, categoria, preco);
-                    p.setDisponivel(disponivel);
-                    lista.add(p);
+                    lista.add(new Produto(codigo, nome, categoria, preco, disponivel));
                 } catch (NumberFormatException e) {
                     System.out.println("Linha inválida em produtos: " + linha);
                 }

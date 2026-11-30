@@ -7,7 +7,7 @@ public class Produto {
     private double preco; 
     private boolean disponivel; 
 
-public Produto(int codigo, String nome, String categoria, double preco){
+public Produto(int codigo, String nome, String categoria, double preco, boolean disponivel){
     this.codigo = codigo;
     this.nome = nome;
     this.categoria = categoria;
@@ -23,7 +23,7 @@ public String getNome(){
     return  nome;
 }
 
-public void setNome(){
+public void setNome(String nome){
     this.nome = nome; 
 }
 
@@ -31,7 +31,7 @@ public void setNome(){
     return categoria;
  }
 
- public void setCategoria(){
+ public void setCategoria(String categoria){
     this.categoria = categoria;
  }
  public double getPreco(){

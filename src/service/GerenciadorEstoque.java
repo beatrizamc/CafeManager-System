@@ -4,4 +4,5 @@ import model.Produto;
 import persistence.ArquivoDeDados;
 
 public class GerenciadorEstoque {
+    
 }

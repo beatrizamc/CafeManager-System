@@ -15,6 +15,9 @@ public class GerenciadorProdutos {
     }
 
     public boolean adicionar(Produto novo) {
+        if (novo == null) {
+            return false;
+        }
         for (int i = 0; i < produtos.size(); i++) {
             if (produtos.get(i).getCodigo() == novo.getCodigo()) {
                 return false;
@@ -26,6 +29,9 @@ public class GerenciadorProdutos {
     }
 
     public boolean atualizar(Produto atualizado) {
+        if (atualizado == null) {
+            return false;
+        }
         for (int i = 0; i < produtos.size(); i++) {
             Produto p = produtos.get(i);
             if (p.getCodigo() == atualizado.getCodigo()) {

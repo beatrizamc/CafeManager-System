@@ -1,6 +1,5 @@
 package service;
 import java.util.ArrayList;
-import model.Produto;
 import model.Ingredientes;
 import persistence.ArquivoDeDados;
 
@@ -46,7 +45,7 @@ public class GerenciadorEstoque {
         }
 
         public boolean remover(int codigo){
-            for(int i; i<ingredientes.size(); i++){
+            for(int i=0; i<ingredientes.size(); i++){
                 if(ingredientes.get(i).getCodigo() == codigo){
                     ingredientes.remove(i);
                     ArquivoDeDados.salvarEstoque(ingredientes);

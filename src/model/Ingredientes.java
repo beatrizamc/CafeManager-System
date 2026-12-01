@@ -38,15 +38,15 @@ public boolean isPrecisaRepor(){
     return precisaRepor;
 }
 
-public void setNome(){
+public void setNome(String nome){
     this.nome = nome;
 }
 
-public void setQuantidade(){
+public void setQuantidade(double quantidade){
     this.quantidade = quantidade;
 }
 
-public void setUnidade(){
+public void setUnidadeDeMedida(String unidade_de_medida){
     this.unidade_de_medida = unidade_de_medida;
 }
 

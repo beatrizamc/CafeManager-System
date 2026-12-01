@@ -47,24 +47,24 @@ public boolean isParaViagem(){
     return paraViagem;
 }
 
-public void setCliente(){
+public void setCliente(String cliente){
     this.cliente = cliente;
 }
 
-public void setProduto(){
+public void setProduto(String produto){
     this.produto = produto;
 
 }
 
-public void setQuantidade(){
+public void setQuantidade(int quantidade){
     this.quantidade = quantidade;
 }
 
-public void setValorTotal(){
+public void setValorTotal(double valorTotal){
     this.valorTotal = valorTotal;
 }
 
-public void setStatus(){
+public void setStatus(String status){
     this.status = status;
 }
 public void setParaViagem(boolean paraViagem){
